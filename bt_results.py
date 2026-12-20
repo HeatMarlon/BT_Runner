@@ -387,11 +387,11 @@ class ResultsWindow(tk.Toplevel):
         setting = self._analysis_tool_setting()
         if setting:
             cands.append(Path(setting))
-        for name in ("ANALYSIS_TOOL", "RUMILYZER_DIR"):  # 後者は旧版互換
+        for name in ("ANALYSIS_TOOL",):
             env = os.environ.get(name)
             if env:
                 cands.append(Path(env))
-        for marker_name in ("analysis_tool_path.txt", "rumilyzer_path.txt"):  # 後者は旧版互換
+        for marker_name in ("analysis_tool_path.txt",):
             marker = here / marker_name
             if marker.exists():
                 try:
@@ -400,8 +400,7 @@ class ResultsWindow(tk.Toplevel):
                         cands.append(Path(saved))
                 except OSError:
                     pass
-        cands += [here.parent / "AnalysisTool", here / "AnalysisTool",
-                  here.parent / "Rumilyzer", here / "Rumilyzer"]  # 後2つは旧版互換
+        cands += [here.parent / "AnalysisTool", here / "AnalysisTool"]
         for d in cands:
             app = self._resolve_analysis_tool(d)
             if app is not None:
